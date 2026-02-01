@@ -1,0 +1,82 @@
+package pages;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
+
+public class Loginpage {
+	WebDriver driver;
+	
+	@FindBy(xpath="(//a[contains(@href,'BIRDS')])")
+	private WebElement parrot;
+	@FindBy(xpath="(//a[text()=\"AV-CB-01\"])")
+	private WebElement productlink;
+	@FindBy(xpath = "//a[contains(@href,'EST-18')) and @class='Button']")
+	private WebElement addtocart;
+	@FindBy(xpath="(//a[text()='Proceed to Checkout'])")
+	private WebElement checkout;
+	public Loginpage(WebDriver driver) {
+		this.driver = driver;
+		PageFactory.initElements(driver,this);
+	}
+	public void login(String user) {
+		parrot.click();
+		productlink.click();
+		addtocart.click();
+		checkout.click();
+		
+	}
+	
+
+}
+package tests;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.testng.annotations.AfterTest;
+import org.testng.annotations.BeforeTest;
+
+public class BaseTest {
+	WebDriver driver;
+	
+	@BeforeTest
+	public void Setup() {
+	 driver = new ChromeDriver();
+		driver.get("https://petstore.octoperf.com/actions/Catalog.action");
+	}
+	@AfterTest
+	public void TearDown() {
+		driver.quit();
+		
+	}
+
+}
+package tests;
+
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+import pages.Loginpage;
+
+public class LoginTest extends BaseTest {
+	
+	@Test
+	public void verifySuccessfullogin() {
+		Loginpage loginPage=new Loginpage(driver);
+			loginPage.login("BIRDS");
+	Assert.assertTrue(driver.getCurrentUrl().contains("newOrderform"));
+		
+	}
+	}
+OUTPUT
+============================================
+    Default test
+    Tests run: 1, Failures: 1, Skips: 0
+===============================================
+===============================================
+Default suite
+Total tests run: 1, Passes: 0, Failures: 1, Skips: 0
+===============================================
+
+
